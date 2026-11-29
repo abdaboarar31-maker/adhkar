@@ -113,3 +113,8 @@ header{padding:4px 2px 8px}
 .rd{margin-top:8px;font-size:13.5px;color:var(--mute);line-height:1.9}
 .rd b{color:var(--ink)}
 .rd button{border:0;background:none;color:var(--a);font:500 13px Tajawal;text-decoration:underline;cursor:pointer}
+
+.toast{z-index:40}
+.rsg{margin-top:8px;font-size:14px;line-height:1.8}
+.rsg.ok{color:#22c55e;font-weight:700}.rsg.er{color:#ef4444}
+#rb:disabled{opacity:.6}

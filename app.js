@@ -53,13 +53,19 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp
 function sp(v){Array.prototype.forEach.call($("stars").children,function(b){b.classList.toggle("on",+b.dataset.v<=v)})}
 $("stars").innerHTML=[1,2,3,4,5].map(function(i){return '<button data-v="'+i+'" aria-label="'+i+' من 5">★</button>'}).join("");
 function rl(){if(!RT)return;RV=RT.s;sp(RV);$("stars").classList.add("fx");$("rm").hidden=$("rn").hidden=$("rb").hidden=true;
-var rem=(RT.c||0)+1800000-Date.now();if(rem<=0){$("rd").hidden=true;return}
+var rem=(RT.c||0)+1800000-Date.now();if(rem<=0){$("rd").hidden=true;$("rsg").textContent="";return}
 $("rd").innerHTML='<b>شكرًا لتقييمك'+(RT.m?' يا '+esc(RT.m):'')+'</b>'+(RT.n?'<br>«'+esc(RT.n)+'»':'')+'<br><button id="re">تعديل التقييم</button>';$("rd").hidden=false;
-$("re").onclick=function(){$("stars").classList.remove("fx");$("rd").hidden=true;$("rm").hidden=$("rn").hidden=$("rb").hidden=false;$("rm").value=RT.m||"";$("rn").value=RT.n||""};
+$("re").onclick=function(){$("rsg").textContent="";$("stars").classList.remove("fx");$("rd").hidden=true;$("rm").hidden=$("rn").hidden=$("rb").hidden=false;$("rm").value=RT.m||"";$("rn").value=RT.n||""};
 clearTimeout(rl.t);rl.t=setTimeout(rl,rem+500)}
 $("stars").onclick=function(e){var v=+e.target.dataset.v;if(!v)return;RV=v;sp(v);$("rm").hidden=$("rn").hidden=$("rb").hidden=false};
-$("rb").onclick=function(){if(!RV)return;var m=$("rm").value.trim().slice(0,40),n=$("rn").value.trim().slice(0,300);
-fetch(W+"/rate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({dev:dev,s:RV,m:m,n:n,v:VER})}).then(function(r){if(r.status==429){st("انتظر قليلًا ثم أعد المحاولة.");return}if(r.status==403){st("انتهت مهلة تعديل التقييم.");rl();return}if(!r.ok)throw 0;RT={s:RV,m:m,n:n,c:(RT&&RT.c)||Date.now()};try{localStorage.setItem("adhkar-rating",JSON.stringify(RT))}catch(e){}rl();st("شكرًا لك، وصل تقييمك.")}).catch(function(){st("تعذّر إرسال التقييم، حاول مرة أخرى.")})};
+$("rb").onclick=function(){if(!RV)return;var b=$("rb"),g=$("rsg"),ed=!!RT,m=$("rm").value.trim().slice(0,40),n=$("rn").value.trim().slice(0,300);
+b.disabled=true;b.textContent="جارٍ الإرسال...";g.className="rsg";g.textContent="";
+fetch(W+"/rate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({dev:dev,s:RV,m:m,n:n,v:VER})}).then(function(r){
+if(r.status==429)throw "انتظر بضع ثوانٍ ثم أعد المحاولة.";
+if(r.status==403)throw "انتهت مهلة تعديل التقييم (30 دقيقة).";
+if(!r.ok)throw "تعذّر إرسال التقييم، حاول مرة أخرى.";
+RT={s:RV,m:m,n:n,c:(RT&&RT.c)||Date.now()};try{localStorage.setItem("adhkar-rating",JSON.stringify(RT))}catch(e){}
+rl();g.className="rsg ok";g.textContent=ed?"✓ تم تعديل تقييمك":"✓ تم إرسال تقييمك"}).catch(function(e){g.className="rsg er";g.textContent=typeof e=="string"?e:"تعذّر الاتصال، تحقق من الإنترنت."}).then(function(){b.disabled=false;b.textContent="إرسال التقييم"})};
 rl();
 document.addEventListener("visibilitychange",function(){if(!document.hidden)sync()});
 th();show();rs();
