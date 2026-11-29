@@ -100,3 +100,10 @@ header{padding:4px 2px 8px}
 .tp b{color:var(--mute)}
 .logo{width:16px;height:16px;border-radius:4px;opacity:.9}
 .box p.cp{gap:6px;margin-top:4px}
+
+.box{max-height:88dvh;overflow-y:auto}
+.stars{display:flex;justify-content:center;gap:6px;direction:ltr;margin:12px 0 4px}
+.stars button{border:0;background:none;font-size:34px;line-height:1;color:var(--line);padding:0 2px;cursor:pointer;transition:transform .15s,color .2s}
+.stars button.on{color:#f5b942}.stars button:active{transform:scale(1.25)}
+#rn{width:100%;margin-top:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px;font:16px Tajawal;resize:none;-webkit-user-select:text;user-select:text}
+#rb{margin-top:8px}
