@@ -47,12 +47,20 @@ $("lk").innerHTML=[["موقعي",SITE,'<svg viewBox="0 0 24 24" width="16" heigh
 $("inf").onclick=function(){$("sh").classList.add("on");$("sh").setAttribute("aria-hidden","false")};
 function cl(){$("sh").classList.remove("on");$("sh").setAttribute("aria-hidden","true")}
 $("sx").onclick=cl;$("sh").onclick=function(e){if(e.target===this)cl()};
-var RV=0;
+var RV=0,RT=null;
+try{RT=JSON.parse(localStorage.getItem("adhkar-rating")||"null")}catch(e){}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function sp(v){Array.prototype.forEach.call($("stars").children,function(b){b.classList.toggle("on",+b.dataset.v<=v)})}
 $("stars").innerHTML=[1,2,3,4,5].map(function(i){return '<button data-v="'+i+'" aria-label="'+i+' من 5">★</button>'}).join("");
-$("stars").onclick=function(e){var v=+e.target.dataset.v;if(!v)return;RV=v;Array.prototype.forEach.call($("stars").children,function(b){b.classList.toggle("on",+b.dataset.v<=RV)});$("rn").hidden=false;$("rb").hidden=false};
-$("rb").onclick=function(){if(!RV)return;var l=0;try{l=+localStorage.getItem("adhkar-rated")||0}catch(e){}
-if(Date.now()-l<600000){st("شكرًا لك، وصلنا تقييمك قبل قليل.");return}
-fetch(W+"/rate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({dev:dev,s:RV,n:$("rn").value.slice(0,300),v:VER})}).then(function(r){if(!r.ok)throw 0;try{localStorage.setItem("adhkar-rated",Date.now())}catch(e){}$("rn").value="";cl();st("شكرًا لك، وصل تقييمك.")}).catch(function(){st("تعذّر إرسال التقييم، حاول مرة أخرى.")})};
+function rl(){if(!RT)return;RV=RT.s;sp(RV);$("stars").classList.add("fx");$("rm").hidden=$("rn").hidden=$("rb").hidden=true;
+var rem=(RT.c||0)+1800000-Date.now();if(rem<=0){$("rd").hidden=true;return}
+$("rd").innerHTML='<b>شكرًا لتقييمك'+(RT.m?' يا '+esc(RT.m):'')+'</b>'+(RT.n?'<br>«'+esc(RT.n)+'»':'')+'<br><button id="re">تعديل التقييم</button>';$("rd").hidden=false;
+$("re").onclick=function(){$("stars").classList.remove("fx");$("rd").hidden=true;$("rm").hidden=$("rn").hidden=$("rb").hidden=false;$("rm").value=RT.m||"";$("rn").value=RT.n||""};
+clearTimeout(rl.t);rl.t=setTimeout(rl,rem+500)}
+$("stars").onclick=function(e){var v=+e.target.dataset.v;if(!v)return;RV=v;sp(v);$("rm").hidden=$("rn").hidden=$("rb").hidden=false};
+$("rb").onclick=function(){if(!RV)return;var m=$("rm").value.trim().slice(0,40),n=$("rn").value.trim().slice(0,300);
+fetch(W+"/rate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({dev:dev,s:RV,m:m,n:n,v:VER})}).then(function(r){if(r.status==429){st("انتظر قليلًا ثم أعد المحاولة.");return}if(r.status==403){st("انتهت مهلة تعديل التقييم.");rl();return}if(!r.ok)throw 0;RT={s:RV,m:m,n:n,c:(RT&&RT.c)||Date.now()};try{localStorage.setItem("adhkar-rating",JSON.stringify(RT))}catch(e){}rl();st("شكرًا لك، وصل تقييمك.")}).catch(function(){st("تعذّر إرسال التقييم، حاول مرة أخرى.")})};
+rl();
 document.addEventListener("visibilitychange",function(){if(!document.hidden)sync()});
 th();show();rs();
 if("Notification" in window&&Notification.permission==="granted")ok();

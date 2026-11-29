@@ -107,3 +107,9 @@ header{padding:4px 2px 8px}
 .stars button.on{color:#f5b942}.stars button:active{transform:scale(1.25)}
 #rn{width:100%;margin-top:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px;font:16px Tajawal;resize:none;-webkit-user-select:text;user-select:text}
 #rb{margin-top:8px}
+
+#rm{width:100%;margin-top:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px;font:16px Tajawal;-webkit-user-select:text;user-select:text}
+.stars.fx{pointer-events:none}
+.rd{margin-top:8px;font-size:13.5px;color:var(--mute);line-height:1.9}
+.rd b{color:var(--ink)}
+.rd button{border:0;background:none;color:var(--a);font:500 13px Tajawal;text-decoration:underline;cursor:pointer}
