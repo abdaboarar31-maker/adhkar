@@ -9,8 +9,14 @@ function st(t){var e=$("st");e.textContent=t;e.classList.add("on");clearTimeout(
 function save(){try{localStorage.setItem("adhkar",JSON.stringify(S))}catch(e){}sync()}
 function show(){var d=D[c].l[i];document.body.dataset.c=c;$("tx").textContent=d[0];$("sr").textContent="يُقال "+d[2];$("cn").textContent=ar(n);$("ct").textContent="من "+ar(d[1]);$("ix").textContent=ar(i+1)+" / "+ar(D[c].l.length);$("pg").style.strokeDashoffset=326.7*(1-n/d[1]);$("tx").parentNode.scrollTop=0;
 Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(b){b.setAttribute("aria-selected",b.dataset.k==c)})}
-function rs(){var k=c;$("set").innerHTML='<div class="row"><span>تنبيه '+D[k].n+'</span><input type="time" id="tm" value="'+S[k].t+'"><label class="sw"><input type="checkbox" id="on"'+(S[k].on?" checked":"")+' aria-label="تفعيل"><i></i></label></div>';
-$("tm").onchange=function(){S[k].t=this.value;save()};$("on").onchange=function(){S[k].on=this.checked;save()}}
+var HR={morning:[3,4,5,6,7,8,9,10,11],evening:[12,13,14,15,16,17,18,19,20,21],sleep:[20,21,22,23,0,1,2,3]};
+function p2(n){return (n<10?"0":"")+n}
+function hl(h){return ((h%12)||12)+" "+(h<12?"ص":"م")}
+function rs(){var k=c,t=S[k].t.split(":"),hh=+t[0],mm=+t[1];if(HR[k].indexOf(hh)<0){hh=HR[k][0];mm=0;S[k].t=p2(hh)+":00"}
+var ho=HR[k].map(function(h){return '<option value="'+h+'"'+(h==hh?" selected":"")+'>'+hl(h)+'</option>'}).join(""),mo="";for(var m=0;m<60;m++)mo+='<option value="'+m+'"'+(m==mm?" selected":"")+'>'+p2(m)+'</option>';
+$("set").innerHTML='<div class="row"><span>تنبيه '+D[k].n+'</span><div class="tp"><select id="hs" aria-label="الساعة">'+ho+'</select><b>:</b><select id="ms" aria-label="الدقيقة">'+mo+'</select></div><label class="sw"><input type="checkbox" id="on"'+(S[k].on?" checked":"")+' aria-label="تفعيل"><i></i></label></div>';
+function ch(){S[k].t=p2(+$("hs").value)+":"+p2(+$("ms").value);save()}
+$("hs").onchange=ch;$("ms").onchange=ch;$("on").onchange=function(){S[k].on=this.checked;save()}}
 $("tabs").innerHTML=K.map(function(k){return '<button class="tab" role="tab" data-k="'+k+'">'+D[k].n+'</button>'}).join("");
 $("tabs").onclick=function(e){var k=e.target.dataset.k;if(k){c=k;i=0;n=0;show();rs()}};
 $("ring").onpointerdown=function(){var d=D[c].l[i];if(n<d[1])n++;if(navigator.vibrate)navigator.vibrate(15);show();if(n>=d[1]&&i<D[c].l.length-1)setTimeout(function(){i++;n=0;show()},450)};
@@ -41,5 +47,6 @@ $("lk").innerHTML=[["موقعي",SITE,'<svg viewBox="0 0 24 24" width="16" heigh
 $("inf").onclick=function(){$("sh").classList.add("on");$("sh").setAttribute("aria-hidden","false")};
 function cl(){$("sh").classList.remove("on");$("sh").setAttribute("aria-hidden","true")}
 $("sx").onclick=cl;$("sh").onclick=function(e){if(e.target===this)cl()};
+document.addEventListener("visibilitychange",function(){if(!document.hidden)sync()});
 th();show();rs();
 if("Notification" in window&&Notification.permission==="granted")ok();

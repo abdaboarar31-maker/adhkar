@@ -94,3 +94,9 @@ header{padding:4px 2px 8px}
 .box p.cp{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;margin-top:6px}
 
 .logo{border-radius:7px;display:block}
+
+.tp{display:flex;align-items:center;gap:4px;direction:ltr}
+.tp select{font:500 16px Tajawal;color:var(--ink);background:var(--a2);border:0;border-radius:10px;padding:8px 6px;-webkit-appearance:none;appearance:none;text-align:center;text-align-last:center;min-width:56px}
+.tp b{color:var(--mute)}
+.logo{width:16px;height:16px;border-radius:4px;opacity:.9}
+.box p.cp{gap:6px;margin-top:4px}
