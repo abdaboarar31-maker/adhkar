@@ -118,3 +118,21 @@ header{padding:4px 2px 8px}
 .rsg{margin-top:8px;font-size:14px;line-height:1.8}
 .rsg.ok{color:#22c55e;font-weight:700}.rsg.er{color:#ef4444}
 #rb:disabled{opacity:.6}
+
+@media (prefers-color-scheme:dark){
+:root[data-theme="auto"]{--bg:#0e0d1a;--card:#181730;--ink:#ece9fa;--mute:#9b97b8;--line:#2a2848;--a2:#2c2410}
+:root[data-theme="auto"] body[data-c="morning"]{--a:#e3a935}
+:root[data-theme="auto"] body[data-c="evening"]{--a2:#35161f}
+:root[data-theme="auto"] body[data-c="sleep"]{--a2:#1d1a42}
+}
+.ring svg{transform:none;overflow:visible;filter:drop-shadow(0 8px 16px rgba(0,0,0,.18))}
+.ring .rb{fill:var(--card);stroke:var(--line);stroke-width:3}
+#wt{transform:translateY(120px);transition:transform .8s cubic-bezier(.3,.7,.3,1)}
+.w1{fill:var(--a);opacity:.9;animation:wv 3.2s linear infinite}
+.w2{fill:var(--a);opacity:.4;animation:wv 5.4s linear infinite reverse}
+@keyframes wv{from{transform:translateX(0)}to{transform:translateX(-60px)}}
+.ring b{text-shadow:0 1px 8px var(--bg)}
+.box p.cp{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:12px}
+.nm{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:var(--ink)}
+.logo{width:14px;height:14px;border-radius:4px;box-shadow:0 0 0 1px var(--line);opacity:1}
+#up .box button{margin-top:12px}
