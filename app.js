@@ -1,10 +1,10 @@
 var W="https://adhkar-push.abdcode.workers.dev",V="BAOAcp9wpG9eMNft_BFzXL3rvb6jD0ZoaPYYfLbHMjOzjmecMUrQnOGlnBRGlxs5JY0cOvBVhUsl7PuEFkr_fsk";
-var VER="1.2",NOTE="أيقونة جديدة للتطبيق.",SITE="https://abdcode.pages.dev",CH="";
+var VER="1.3",NOTE="شعارات جديدة، مواعيد أدق، وفتح التبويب حسب الوقت.",SITE="https://abdcode.pages.dev",CH="";
 var HAD=false,K=["morning","evening","sleep"],c="morning",i=0,n=0,S={},T="auto",dev="x",mq=matchMedia("(prefers-color-scheme:dark)");
 function $(x){return document.getElementById(x)}
 try{S=JSON.parse(localStorage.getItem("adhkar")||"{}");T=localStorage.getItem("adhkar-theme")||"auto";dev=localStorage.getItem("adhkar-dev");HAD=!!dev;if(!dev){dev=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("adhkar-dev",dev)}}catch(e){S=S||{};dev=dev||"x"}
 K.forEach(function(k){S[k]=S[k]||{t:D[k].t,on:true}});
-var q=location.search.match(/c=(\w+)/);if(q&&D[q[1]])c=q[1];
+var q=location.search.match(/c=(\w+)/);if(q&&D[q[1]])c=q[1];else{var nb=1e9,nw=new Date(),nm=nw.getHours()*60+nw.getMinutes();K.forEach(function(k){var p=S[k].t.split(":"),d=Math.abs(nm-(+p[0]*60+ +p[1]));d=Math.min(d,1440-d);if(d<nb){nb=d;c=k}})}
 function st(t){var e=$("st");e.textContent=t;e.classList.add("on");clearTimeout(st.t);st.t=setTimeout(function(){e.classList.remove("on")},3500)}
 function save(){try{localStorage.setItem("adhkar",JSON.stringify(S))}catch(e){}sync()}
 function show(){var d=D[c].l[i];document.body.dataset.c=c;$("tx").textContent=d[0];$("sr").textContent="يُقال "+d[2];$("cn").textContent=ar(n);$("ct").textContent="من "+ar(d[1]);$("ix").textContent=ar(i+1)+" / "+ar(D[c].l.length);$("wt").style.transform="translateY("+(120-130*(n/d[1]))+"px)";$("tx").parentNode.scrollTop=0;
@@ -43,7 +43,7 @@ await sync();ok();st("تم تفعيل الإشعارات بنجاح.")}catch(e){
 if("serviceWorker" in navigator){if(navigator.serviceWorker.controller)navigator.serviceWorker.addEventListener("controllerchange",function(){location.reload()});navigator.serviceWorker.register("sw.js").then(function(r){r.update();sync()}).catch(function(){})}
 if(!(matchMedia("(display-mode: standalone)").matches||navigator.standalone))$("hint").hidden=false;
 $("vr").textContent="الإصدار "+VER;
-$("lk").innerHTML=[["موقعي",SITE,'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>'],["قناتي على يوتيوب",CH,'<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5 3-5 3z"/></svg>']].filter(function(x){return x[1]}).map(function(x){return '<a href="'+x[1]+'" target="_blank" rel="noopener">'+x[2]+x[0]+'</a>'}).join("");
+$("lk").innerHTML=[["موقعي",SITE,'<img src="logo.png" alt="">'],["قناتي",CH,'<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5 3-5 3z"/></svg>']].filter(function(x){return x[1]}).map(function(x){return '<a class="tl" href="'+x[1]+'" target="_blank" rel="noopener">'+x[2]+'<span>'+x[0]+'</span></a>'}).join("");
 $("inf").onclick=function(){$("sh").classList.add("on");$("sh").setAttribute("aria-hidden","false")};
 function cl(){$("sh").classList.remove("on");$("sh").setAttribute("aria-hidden","true")}
 $("sx").onclick=cl;$("sh").onclick=function(e){if(e.target===this)cl()};
