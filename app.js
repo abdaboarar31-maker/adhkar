@@ -1,5 +1,6 @@
 var W="https://adhkar-push.abdcode.workers.dev",V="BAOAcp9wpG9eMNft_BFzXL3rvb6jD0ZoaPYYfLbHMjOzjmecMUrQnOGlnBRGlxs5JY0cOvBVhUsl7PuEFkr_fsk";
-var VER="1.3",NOTE="شعارات جديدة، مواعيد أدق، وفتح التبويب حسب الوقت.",SITE="https://abdcode.pages.dev",CH="";
+var VER="1.4",NOTE="تذكير واحد بدل الأذكار، وعمل أفضل بدون إنترنت، وتحسينات بالشكل.",SITE="https://abdcode.pages.dev",CH="";
+var WEL="اللهم اجعل هذا العمل خالصًا لوجهك الكريم، وأجره عنّي وعن جميع أموات المسلمين.\nنسأل الله أن ينفع به، ولا تنسونا من صالح دعائكم.",WSIGN="عبد أبو عرار";
 var HAD=false,K=["morning","evening","sleep"],c="morning",i=0,n=0,S={},T="auto",dev="x",mq=matchMedia("(prefers-color-scheme:dark)");
 function $(x){return document.getElementById(x)}
 try{S=JSON.parse(localStorage.getItem("adhkar")||"{}");T=localStorage.getItem("adhkar-theme")||"auto";dev=localStorage.getItem("adhkar-dev");HAD=!!dev;if(!dev){dev=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("adhkar-dev",dev)}}catch(e){S=S||{};dev=dev||"x"}
@@ -70,7 +71,9 @@ rl();
 document.addEventListener("visibilitychange",function(){if(!document.hidden)sync()});
 th();show();rs();
 if("Notification" in window&&Notification.permission==="granted")ok();
-(function(){var o=null;try{o=localStorage.getItem("adhkar-ver")}catch(e){}
+function showUp(){var o=null;try{o=localStorage.getItem("adhkar-ver")}catch(e){}
 if(o===VER)return;
 if(o||HAD){$("un").textContent=NOTE;$("uv").textContent="الإصدار "+VER;$("up").classList.add("on");$("up").setAttribute("aria-hidden","false");$("uo").onclick=function(){try{localStorage.setItem("adhkar-ver",VER)}catch(e){}$("up").classList.remove("on");$("up").setAttribute("aria-hidden","true")}}
-else{try{localStorage.setItem("adhkar-ver",VER)}catch(e){}}})();
+else{try{localStorage.setItem("adhkar-ver",VER)}catch(e){}}}
+var wd=null;try{wd=localStorage.getItem("adhkar-welcome")}catch(e){}
+if(!wd){$("wm").textContent=WEL;$("sg").textContent=WSIGN;$("wl").classList.add("on");$("wl").setAttribute("aria-hidden","false");$("wo").onclick=function(){try{localStorage.setItem("adhkar-welcome","1")}catch(e){}$("wl").classList.remove("on");$("wl").setAttribute("aria-hidden","true");showUp()}}else showUp();
